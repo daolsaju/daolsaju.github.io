@@ -980,7 +980,7 @@ function render(y, m, d, hourIdx, name){
   var ss = sipSeong(dayS.el, dayS.yy, '화', '음');   // 丁 = 火, 陰
   var Y = YEAR2027[ss];
   var s2 = '<p class="body-txt">2027년은 <b>정미(丁未)년</b>, 촛불 같은 <b>정화(丁火)</b>와 기름진 <b>미토(未土)</b>가 함께 오는 해예요. ' +
-           '당신 사주에서는 이 기운이 <span class="hl">' + ss + '</span>으로 들어오지.</p>' +
+           '당신 사주에서는 이 기운이 <span class="hl">' + ss + '</span>' + josa(ss, '으로', '로') + ' 들어오지.</p>' +
            '<p class="body-txt">' + esc(Y.body) + '</p>' +
            '<p class="quote">' + esc(Y.topic[topic]) + '</p>' +
            '<p class="body-txt" style="margin-top:11px">' + esc(Y.caution) + '</p>';
