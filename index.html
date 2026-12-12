@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#152238">
+<title>다올 사주 · 무료 맛보기 사주</title>
+<style>
+  :root{
+    --navy:#152238; --navy2:#1E3050; --navy3:#0E1728;
+    --gold:#C8A160; --gold-l:#E7CD97; --gold-d:#A9834A;
+    --cream:#FBF6EE; --cream2:#F2E8D8; --line:#E6DAC5;
+    --ink:#232A33; --muted:#737C89;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:430px; margin:0 auto; min-height:100dvh; background:var(--cream);
+       box-shadow:0 0 60px rgba(21,34,56,.10); padding-bottom:28px}
+  .screen{display:block}
+  .screen.hidden{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #263D62 0%, rgba(38,61,98,0) 60%),
+      linear-gradient(180deg,#152238 0%,#1B2B47 100%);
+    color:#fff; text-align:center;
+    padding:26px 24px 54px;
+    border-radius:0 0 30px 30px;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto -20% -60% -20%; height:200px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(200,161,96,.28) 0%, rgba(200,161,96,0) 70%);
+    pointer-events:none;
+  }
+  .brand{
+    font-size:11px; letter-spacing:.34em; color:var(--gold-l);
+    text-transform:uppercase; font-weight:600;
+  }
+  .brand-line{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:18px}
+  .brand-line i{display:block; width:26px; height:1px; background:linear-gradient(90deg,rgba(231,205,151,0),rgba(231,205,151,.8))}
+  .brand-line i:last-child{background:linear-gradient(90deg,rgba(231,205,151,.8),rgba(231,205,151,0))}
+  .avatar{
+    width:104px; height:104px; border-radius:50%; object-fit:cover; display:block; margin:0 auto 14px;
+    border:2px solid rgba(231,205,151,.75);
+    box-shadow:0 6px 22px rgba(0,0,0,.38), 0 0 0 7px rgba(200,161,96,.10);
+  }
+  .hero h1{
+    margin:0 0 8px; font-size:23px; letter-spacing:-.2px; font-weight:700; color:#fff;
+  }
+  .hero .sub{
+    margin:0 auto; max-width:290px; font-size:13px; line-height:1.65; color:#C9D3E4;
+  }
+  .hero .sub b{color:var(--gold-l); font-weight:600}
+
+  /* ---------- form card ---------- */
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:20px;
+    padding:20px 18px; box-shadow:0 10px 30px rgba(21,34,56,.07);
+  }
+  .formcard{margin:-26px 14px 0; position:relative; z-index:2}
+  .field{margin-bottom:16px}
+  .field:last-of-type{margin-bottom:6px}
+  label.lab{
+    display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:#445061; margin-bottom:7px; letter-spacing:-.1px;
+  }
+  label.lab .opt{font-weight:500; color:var(--muted); font-size:11.5px}
+  .dot{width:4px; height:4px; border-radius:50%; background:var(--gold); display:inline-block}
+  input[type="text"], select{
+    width:100%; height:46px; border:1px solid var(--line); background:#FDFBF7; color:var(--ink);
+    border-radius:12px; padding:0 12px; font-size:15px; font-family:inherit;
+    appearance:none; -webkit-appearance:none; outline:none;
+  }
+  input[type="text"]::placeholder{color:#AEB4BE}
+  input[type="text"]:focus, select:focus{border-color:var(--gold); background:#fff; box-shadow:0 0 0 3px rgba(200,161,96,.13)}
+  select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23A9834A' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    background-repeat:no-repeat; background-position:right 12px center; padding-right:30px;
+  }
+  .row3{display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:7px}
+  .row3 select{padding:0 8px; padding-right:24px; background-position:right 8px center; font-size:14px}
+  .seg{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .seg button{
+    height:44px; border-radius:12px; border:1px solid var(--line); background:#FDFBF7; color:#5A6472;
+    font-size:14.5px; font-family:inherit; font-weight:600; cursor:pointer; transition:.16s;
+  }
+  .seg button.on{
+    background:var(--navy); color:var(--gold-l); border-color:var(--navy);
+    box-shadow:0 4px 12px rgba(21,34,56,.18);
+  }
+  .chips{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .chip{
+    height:60px; border-radius:14px; border:1px solid var(--line); background:#FDFBF7; color:#3D4756;
+    font-family:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:.16s;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1.2;
+  }
+  .chip span{font-size:16px}
+  .chip small{font-size:10.5px; font-weight:500; color:var(--muted); letter-spacing:-.1px}
+  .chip.on{background:linear-gradient(180deg,#1E3050,#152238); color:#fff; border-color:#152238; box-shadow:0 6px 16px rgba(21,34,56,.20)}
+  .chip.on small{color:rgba(231,205,151,.9)}
+  .btn-main{
+    width:100%; height:54px; border:none; border-radius:14px; cursor:pointer;
+    background:linear-gradient(180deg,#E2C58C 0%,#C8A160 100%);
+    color:#152238; font-family:inherit; font-size:16px; font-weight:800; letter-spacing:-.2px;
+    box-shadow:0 10px 22px rgba(200,161,96,.36);
+    margin-top:14px;
+  }
+  .btn-main:active{transform:translateY(1px)}
+  .privacy{font-size:11px; color:#98A0AC; text-align:center; line-height:1.6; margin:11px 2px 0}
+  .foot{text-align:center; font-size:10.5px; color:#A9AFB8; margin:22px 18px 0; line-height:1.7}
+  .foot b{color:#8D939C; font-weight:600}
+  .err{
+    display:none; margin:10px 0 0; padding:10px 12px; border-radius:10px;
+    background:#FDF1EC; border:1px solid #F2D3C6; color:#A6482B; font-size:12.5px; font-weight:600;
+  }
+  .err.show{display:block}
+
+  /* ---------- result ---------- */
+  .res-top{
+    background:linear-gradient(180deg,#152238 0%,#1B2B47 100%);
+    color:#fff; padding:24px 22px 26px; border-radius:0 0 26px 26px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .res-top::after{
+    content:""; position:absolute; inset:auto -20% -70% -20%; height:180px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(200,161,96,.24) 0%, rgba(200,161,96,0) 70%);
+  }
+  .res-top .brand{font-size:10px; letter-spacing:.3em; margin-bottom:12px; display:block}
+  .res-name{margin:0 0 4px; font-size:21px; font-weight:700; letter-spacing:-.2px}
+  .res-name em{font-style:normal; color:var(--gold-l)}
+  .res-meta{margin:0; font-size:12px; color:#B9C5D8; line-height:1.6}
+  .res-meta b{color:#E7CD97; font-weight:600}
+
+  .pillars{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:7px;
+    margin:-18px 14px 0; position:relative; z-index:2;
+  }
+  .pc{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 4px 11px;
+    text-align:center; box-shadow:0 6px 16px rgba(21,34,56,.06);
+  }
+  .pc.day{border-color:var(--gold); box-shadow:0 8px 20px rgba(200,161,96,.22)}
+  .pc .t{font-size:10px; color:#9AA1AB; letter-spacing:.06em; margin-bottom:5px}
+  .pc .hz{
+    font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;
+    font-size:19px; font-weight:700; color:var(--navy); line-height:1.25; letter-spacing:1px;
+  }
+  .pc.day .hz{color:#8B6A24}
+  .pc .kr{font-size:11px; color:#6E7683; margin-top:1px; letter-spacing:.02em}
+  .pc .badges{display:flex; justify-content:center; gap:3px; margin-top:6px}
+  .pc .badge-el{
+    font-size:9px; font-weight:700; padding:2px 5px; border-radius:20px;
+    background:var(--cream2); color:#7A6A4C; line-height:1.3;
+  }
+  .pc.miss .hz{color:#C3C8CF}
+  .pc.miss .kr{color:#AEB4BE; font-size:10px}
+
+  .note{font-size:10.5px; color:#A2A8B2; text-align:center; margin:9px 16px 0; line-height:1.5}
+
+  .sec{margin:14px 14px 0}
+  .sec .card{padding:18px 16px 16px}
+  .sec-h{display:flex; align-items:flex-start; gap:9px; margin-bottom:12px}
+  .num{
+    flex:0 0 auto; width:22px; height:22px; border-radius:50%;
+    background:linear-gradient(180deg,#E2C58C,#C8A160); color:#152238;
+    font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center;
+    margin-top:2px;
+  }
+  .sec-h h3{margin:0; font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-.3px; line-height:1.4}
+  .sec-h h3 small{display:block; font-size:10.5px; font-weight:600; color:#A9834A; letter-spacing:.05em; margin-top:2px}
+  .body-txt{font-size:13.8px; line-height:1.85; color:#3A424E; margin:0 0 10px; word-break:keep-all}
+  .body-txt:last-child{margin-bottom:0}
+  .body-txt b{color:var(--navy); font-weight:700}
+  .hl{background:linear-gradient(180deg,transparent 62%, rgba(231,205,151,.55) 62%); font-weight:700; color:#22304a}
+  .quote{
+    margin:0; padding:12px 13px; border-left:2px solid var(--gold);
+    background:linear-gradient(90deg, rgba(242,232,216,.85), rgba(242,232,216,.3));
+    border-radius:0 10px 10px 0; font-size:13.5px; line-height:1.8; color:#4A4033; word-break:keep-all;
+  }
+  .klist{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 11px}
+  .klist span{font-size:11.5px; font-weight:700; color:#7A5F2C; background:#F6EDDC; border:1px solid #EADCC0; border-radius:20px; padding:3px 9px}
+  .oli-wrap{margin:0 0 12px}
+  .oli-h{display:flex; justify-content:space-between; font-size:11px; color:#8A919C; margin-bottom:6px}
+  .oli-h b{color:#5E6673; font-weight:700}
+  .oli{display:grid; grid-template-columns:26px 1fr 30px; align-items:center; gap:7px; margin-bottom:5px}
+  .oli .n{font-size:11.5px; font-weight:800; color:#5E6673}
+  .oli .bar{height:7px; border-radius:6px; background:#F0E9DC; overflow:hidden}
+  .oli .bar i{display:block; height:100%; border-radius:6px}
+  .oli .v{font-size:10.5px; color:#8A919C; text-align:right}
+  .tip{
+    display:flex; gap:9px; align-items:flex-start; background:#FBF4E6; border:1px solid #EFE0C4;
+    border-radius:12px; padding:11px 12px; margin-top:2px;
+  }
+  .tip .ico{font-size:14px; line-height:1.3}
+  .tip p{margin:0; font-size:13px; line-height:1.75; color:#4A4033; word-break:keep-all}
+  .tip p b{color:#8B6A24}
+
+  /* 4번 카드 · 천을귀인 */
+  .guin-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 13px}
+  .guin{
+    background:linear-gradient(180deg,#FFFDF8 0%,#FBF1DF 100%);
+    border:1px solid var(--line); border-radius:14px; padding:11px 6px 10px; text-align:center;
+    box-shadow:0 4px 12px rgba(21,34,56,.05);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  }
+  .guin.on{border-color:#E7CD97; box-shadow:0 5px 14px rgba(200,161,96,.16)}
+  .guin .em{font-size:21px; line-height:1.25}
+  .guin .nm{font-size:13.5px; font-weight:800; color:var(--navy); margin-top:3px; letter-spacing:-.2px}
+  .guin .el{font-size:9.8px; font-weight:700; color:#A9834A; letter-spacing:.02em; margin-top:1px}
+  .guin .in{
+    display:inline-block; margin-top:6px; font-size:9.5px; font-weight:700; color:#7A5F2C;
+    background:#F2E4C6; border:1px solid #E7D3AD; border-radius:20px; padding:2px 7px;
+  }
+  .hankkit{
+    margin:4px 0 12px; padding:12px 13px; border-radius:12px;
+    background:linear-gradient(135deg, rgba(251,244,230,.96), rgba(242,232,216,.5));
+    border:1px solid #EFE0C4; border-left:3px solid var(--gold);
+  }
+  .hk-label{display:block; font-size:10.5px; font-weight:800; color:#A9834A; letter-spacing:.03em; margin-bottom:5px}
+  .hankkit p{margin:0; font-size:13.3px; line-height:1.8; color:#4A4033; word-break:keep-all}
+  .hankkit p b{color:#8B6A24}
+
+  /* CTA */
+  .cta{
+    margin:16px 14px 0; border-radius:20px; padding:20px 18px 18px;
+    background:linear-gradient(165deg,#1E3050 0%,#152238 55%,#0F1A2C 100%);
+    color:#fff; position:relative; overflow:hidden; border:1px solid rgba(200,161,96,.35);
+    box-shadow:0 14px 30px rgba(21,34,56,.22);
+  }
+  .cta::before{
+    content:""; position:absolute; inset:-40% -30% auto auto; width:200px; height:200px;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(200,161,96,.30), rgba(200,161,96,0) 70%);
+  }
+  .cta .tag{display:inline-block; font-size:10px; letter-spacing:.18em; color:var(--gold-l); border:1px solid rgba(200,161,96,.5); border-radius:20px; padding:3px 9px; margin-bottom:10px}
+  .cta h3{margin:0 0 6px; font-size:17px; font-weight:800; letter-spacing:-.4px; color:#fff}
+  .cta h3 em{font-style:normal; color:var(--gold-l)}
+  .cta p{margin:0 0 12px; font-size:12.5px; line-height:1.7; color:#C3CDDF; word-break:keep-all}
+  .price{display:flex; align-items:baseline; gap:6px; margin-bottom:4px}
+  .price .big{font-size:22px; font-weight:800; color:var(--gold-l); letter-spacing:-.5px}
+  .price .small{font-size:11.5px; color:#9FB0C9}
+  .plist{display:grid; grid-template-columns:1fr; gap:0; margin:10px 0 14px; padding-top:10px; border-top:1px solid rgba(255,255,255,.10)}
+  .plist div{display:flex; justify-content:space-between; font-size:11.5px; color:#B9C5D8; line-height:1.95; border-bottom:1px dashed rgba(255,255,255,.07)}
+  .plist div:last-child{border-bottom:none}
+  .plist div span:last-child{color:#E7CD97; font-weight:700}
+  .btn-cta{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    width:100%; height:52px; border-radius:14px; text-decoration:none;
+    background:linear-gradient(180deg,#E9D09A 0%,#C8A160 100%);
+    color:#152238; font-size:15px; font-weight:800; letter-spacing:-.3px;
+    box-shadow:0 8px 20px rgba(0,0,0,.28);
+  }
+  .cta .fine{font-size:10px; color:#8A97AD; text-align:center; margin:9px 0 0; line-height:1.6}
+  .btn-ghost{
+    display:block; width:calc(100% - 28px); margin:12px 14px 0; height:48px; border-radius:14px;
+    background:#fff; border:1px solid var(--line); color:#5A6472; font-family:inherit;
+    font-size:14px; font-weight:700; cursor:pointer;
+  }
+  .res-foot{text-align:center; font-size:10.5px; color:#A9AFB8; margin:20px 20px 0; line-height:1.75}
+  .res-foot b{color:#8D939C}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 입력 화면 ================= -->
+  <section id="screenInput" class="screen">
+    <div class="hero">
+      <div class="brand-line"><i></i><span class="brand">다올 사주</span><i></i></div>
+      <img class="avatar" alt="다올 사주 할머니" src="data:image/jpeg;base64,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">
+      <h1>무료 맛보기 사주</h1>
+      <p class="sub">생년월일 여섯 자만 알려 주면, 할머니가<br><b>3분 만에</b> 당신 사주의 첫 장을 짚어 드립니다.</p>
+    </div>
+
+    <form class="card formcard" id="sajuForm" novalidate>
+      <div class="field">
+        <label class="lab" for="name"><i class="dot"></i>이름 또는 닉네임 <span class="opt">(안 써도 돼요)</span></label>
+        <input type="text" id="name" maxlength="12" placeholder="예) 지우" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label class="lab"><i class="dot"></i>성별</label>
+        <div class="seg" id="genderSeg">
+          <button type="button" data-g="여" class="on">여성</button>
+          <button type="button" data-g="남">남성</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lab"><i class="dot"></i>생년월일 <span class="opt">(양력)</span></label>
+        <div class="row3">
+          <select id="year" aria-label="태어난 해"></select>
+          <select id="month" aria-label="태어난 달"></select>
+          <select id="day" aria-label="태어난 날"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lab" for="hour"><i class="dot"></i>태어난 시간 <span class="opt">(몰라도 괜찮아요)</span></label>
+        <select id="hour"></select>
+      </div>
+
+      <div class="field">
+        <label class="lab"><i class="dot"></i>가장 궁금한 것</label>
+        <div class="chips" id="topicChips">
+          <button type="button" class="chip on" data-t="신년운"><span>🌅</span>신년운<small>2027년 흐름</small></button>
+          <button type="button" class="chip" data-t="재물운"><span>💰</span>재물운<small>돈과 일의 결</small></button>
+          <button type="button" class="chip" data-t="연애운"><span>💗</span>연애운<small>인연과 마음</small></button>
+          <button type="button" class="chip" data-t="직업운"><span>🧭</span>직업운<small>일과 방향</small></button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-main">무료로 맛보기 보기</button>
+      <p class="privacy">입력하신 정보는 이 화면 안에서만 계산되고<br>어디에도 저장·전송되지 않습니다.</p>
+      <div class="err" id="errBox"></div>
+    </form>
+
+    <p class="foot"><b>다올 사주</b> · 만세력 기준 풀이<br>이 풀이는 재미와 참고를 위한 것이며, 선택은 언제나 당신의 몫입니다.</p>
+  </section>
+
+  <!-- ================= 결과 화면 ================= -->
+  <section id="screenResult" class="screen hidden">
+    <div class="res-top">
+      <span class="brand">다올 사주 · 무료 맛보기</span>
+      <h2 class="res-name" id="resName">사주</h2>
+      <p class="res-meta" id="resMeta"></p>
+    </div>
+
+    <div class="pillars" id="pillars"></div>
+    <p class="note" id="resNote"></p>
+
+    <div class="sec">
+      <div class="card">
+        <div class="sec-h">
+          <div class="num">1</div>
+          <h3 id="s1title">타고난 기질<span>…</span><small id="s1sub">일간(日干)으로 보는 그릇</small></h3>
+        </div>
+        <div id="s1body"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="card">
+        <div class="sec-h">
+          <div class="num">2</div>
+          <h3>2027 정미년, 다가오는 흐름<small id="s2sub">정화(丁火)가 들어오는 해</small></h3>
+        </div>
+        <div id="s2body"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="card">
+        <div class="sec-h">
+          <div class="num">3</div>
+          <h3>오늘부터 쓸 수 있는 개운 포인트<small>작은 습관 하나가 기운을 바꿔요</small></h3>
+        </div>
+        <div id="s3body"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="card">
+        <div class="sec-h">
+          <div class="num">4</div>
+          <h3>내 사주의 귀인과 복이 트이는 틈<small id="s4sub">천을귀인(天乙貴人)으로 보는 사람 복</small></h3>
+        </div>
+        <div id="s4body"></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <span class="tag">OPEN SPECIAL</span>
+      <h3>여기까지가 <em>맛보기</em>란다</h3>
+      <p>당신 사주의 여덟 글자를 하나하나 풀어 쓴 <b style="color:#E7CD97">25쪽 맞춤 풀 리포트</b>로 이어 드릴게요. 타고난 그릇부터 2027년 흐름, 재물·일·인연, 시기별 조언까지 담습니다.</p>
+      <div class="price"><span class="big">9,900원</span><span class="small">부터 (오픈 특가 ~ 29,000원)</span></div>
+      <div class="plist">
+        <div><span>살풀이 · 팩폭사주</span><span>9,900</span></div>
+        <div><span>신년 · 재물 · 직업운</span><span>14,900</span></div>
+        <div><span>연애운 · 재회 · 궁합</span><span>19,900</span></div>
+        <div><span>평생사주 (25쪽)</span><span>29,000</span></div>
+      </div>
+      <a class="btn-cta" href="https://naver.me/GkISTmY2" target="_blank" rel="noopener noreferrer">내 25쪽 맞춤 풀 리포트 신청하기 →</a>
+      <p class="fine">네이버 신청서로 이동합니다 · 입금 안내는 신청 후 DM으로</p>
+    </div>
+
+    <button class="btn-ghost" id="againBtn">다른 날짜로 다시 보기</button>
+    <p class="res-foot" id="resFoot"><b>다올 사주</b> · 만세력(입춘·절입) 기준 3기둥 계산<br>재미와 참고를 위한 풀이이며, 선택은 언제나 당신의 몫입니다.</p>
+  </section>
+</div>
+
+<script>
+/* =========================================================
+   만세력 계산 (JDN 기반 · 외부 API 없음)
+   ========================================================= */
+var STEMS = [
+  {h:'甲', k:'갑', el:'목', yy:'양'},
+  {h:'乙', k:'을', el:'목', yy:'음'},
+  {h:'丙', k:'병', el:'화', yy:'양'},
+  {h:'丁', k:'정', el:'화', yy:'음'},
+  {h:'戊', k:'무', el:'토', yy:'양'},
+  {h:'己', k:'기', el:'토', yy:'음'},
+  {h:'庚', k:'경', el:'금', yy:'양'},
+  {h:'辛', k:'신', el:'금', yy:'음'},
+  {h:'壬', k:'임', el:'수', yy:'양'},
+  {h:'癸', k:'계', el:'수', yy:'음'}
+];
+var BRANCHES = [
+  {h:'子', k:'자', el:'수'},
+  {h:'丑', k:'축', el:'토'},
+  {h:'寅', k:'인', el:'목'},
+  {h:'卯', k:'묘', el:'목'},
+  {h:'辰', k:'진', el:'토'},
+  {h:'巳', k:'사', el:'화'},
+  {h:'午', k:'오', el:'화'},
+  {h:'未', k:'미', el:'토'},
+  {h:'申', k:'신', el:'금'},
+  {h:'酉', k:'유', el:'금'},
+  {h:'戌', k:'술', el:'토'},
+  {h:'亥', k:'해', el:'수'}
+];
+var EL_ORDER = ['목','화','토','금','수'];
+var EL_COLOR = {목:'#4C8C5A', 화:'#C4573F', 토:'#B8892F', 금:'#7C8592', 수:'#3E5F86'};
+var EL_DIR   = {목:'동쪽', 화:'남쪽', 토:'중앙', 금:'서쪽', 수:'북쪽'};
+var EL_COLORNAME = {목:'초록', 화:'붉은색', 토:'노랑', 금:'흰색·은색', 수:'검정·파랑'};
+var SAENG = {목:'화', 화:'토', 토:'금', 금:'수', 수:'목'};
+var GEUK  = {목:'토', 화:'금', 토:'수', 금:'목', 수:'화'};
+
+/* 그레고리력 → 율리우스일 (JDN, 정오 기준) */
+function toJDN(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy +
+         Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+
+/* 태양 겉보기 황경 (Meeus 저정밀, 오차 0.01° ≈ 15분) */
+function sunLongitude(jd){
+  var T = (jd - 2451545.0) / 36525.0;
+  var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  var M  = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  var r  = Math.PI / 180;
+  var C  = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * r)
+         + (0.019993 - 0.000101 * T) * Math.sin(2 * M * r)
+         + 0.000289 * Math.sin(3 * M * r);
+  var trueLon = L0 + C;
+  var om = 125.04 - 1934.136 * T;
+  var app = trueLon - 0.00569 - 0.00478 * Math.sin(om * r);
+  app = ((app % 360) + 360) % 360;
+  return app;
+}
+
+/* 절입 기준 월건: 입춘(황경 315°)부터 30°씩 12개월 */
+function monthOrder(lon){
+  var x = ((lon - 315) % 360 + 360) % 360;
+  return Math.floor(x / 30);           // 0=인월 … 11=축월
+}
+
+/* 황경이 targetLon°가 되는 날짜(KST)의 JDN — 뉴턴 보정 */
+function termJDN(targetLon, approxJDN){
+  var jd = approxJDN + ((((targetLon - sunLongitude(approxJDN) + 540) % 360) - 180) / 0.9856473);
+  for (var i = 0; i < 6; i++){
+    var d = (((targetLon - sunLongitude(jd) + 540) % 360) - 180);
+    jd += d / 0.9856473;
+    if (Math.abs(d) < 1e-5) break;
+  }
+  return Math.floor(jd + 9 / 24 + 0.5);   // UT → KST 날짜
+}
+
+/* 절입일(날짜 단위)로 월건 확정 */
+function monthOrderAt(jdNoon, lonNoon){
+  var base = monthOrder(lonNoon);
+  var startOf = function(k){ return termJDN((315 + 30 * ((k % 12 + 12) % 12)) % 360, jdNoon); };
+  if (startOf(base) > jdNoon) return (base + 11) % 12;      // 아직 그 절입 전이면 이전 달
+  if (startOf(base + 1) <= jdNoon) return (base + 1) % 12;  // 같은 날 다음 절입이면 다음 달
+  return base;
+}
+
+/* 네 기둥 계산 — 입력: 양력 연월일 + 시지 index(모르면 null) */
+function calcSaju(y, m, d, hourBranchIdx){
+  var jd  = toJDN(y, m, d);                 // 그날 정오(UT 기준 JDN)
+  var lon = sunLongitude(jd - 0.375);       // 그날 12:00 KST (= 03:00 UT)의 태양 황경
+
+  // ---- 일주: 60갑자 = (JDN + 49) mod 60 ----
+  var dayIdx   = ((jd + 49) % 60 + 60) % 60;
+  var dayStem  = dayIdx % 10;
+  var dayBranch = dayIdx % 12;
+
+  // ---- 연주: 입춘일 이전이면 전년도 ----
+  var solarYear = y;
+  var ipchunJDN = termJDN(315, toJDN(y, 2, 4));
+  if (jd < ipchunJDN) solarYear = y - 1;
+  var yearIdx   = ((solarYear - 4) % 60 + 60) % 60;
+  var yearStem  = yearIdx % 10;
+  var yearBranch = yearIdx % 12;
+
+  // ---- 월주: 절입일 기준 지지 + 오호둔법으로 천간 ----
+  var mo = monthOrderAt(jd, lon);
+  var monthBranch = (2 + mo) % 12;           // 인(寅)월부터
+  var monthStem   = (yearStem * 2 + 2 + mo) % 10;
+
+  // ---- 시주: 오호둔법(일간 기준 子時 천간) ----
+  var hour = null;
+  if (hourBranchIdx !== null && hourBranchIdx !== undefined && hourBranchIdx >= 0){
+    hour = {stem:(dayStem * 2 + hourBranchIdx) % 10, branch:hourBranchIdx};
+  }
+
+  return {
+    year:{stem:yearStem, branch:yearBranch},
+    month:{stem:monthStem, branch:monthBranch},
+    day:{stem:dayStem, branch:dayBranch},
+    hour:hour,
+    solarYear:solarYear,
+    jdn:jd,
+    lon:lon
+  };
+}
+
+function gz(stem, branch){
+  return STEMS[stem].h + BRANCHES[branch].h;
+}
+function gzKr(stem, branch){
+  return STEMS[stem].k + BRANCHES[branch].k;
+}
+
+/* =========================================================
+   풀이 콘텐츠
+   ========================================================= */
+var BRANCH_NOTE = {
+  '子':'일지 子(자)는 한밤중의 물이에요. 겉은 조용한데 머리가 맑고 셈이 빠르지.',
+  '丑':'일지 丑(축)은 겨울 창고 같은 땅이에요. 묵묵히 쌓아 두는 힘이 있고, 쉽게 속을 안 보여요.',
+  '寅':'일지 寅(인)은 이른 봄의 큰 나무예요. 시작하는 패기와 뻗어 나가는 힘이 있지.',
+  '卯':'일지 卯(묘)는 새벽 이슬에 젖은 풀잎이에요. 감각이 살아 있고 사람을 편하게 해요.',
+  '辰':'일지 辰(진)은 봄비를 머금은 논이에요. 담아 두는 힘과 인내심이 깊지.',
+  '巳':'일지 巳(사)는 초여름의 불기운이에요. 재치가 있고 눈치가 빨라서 사람 마음을 잘 읽어요.',
+  '午':'일지 午(오)는 한낮의 햇살이에요. 열정이 세고 숨기는 걸 못 하지.',
+  '未':'일지 未(미)는 늦여름의 기름진 땅이에요. 정이 많고 사람을 챙기는 힘이 있어요.',
+  '申':'일지 申(신)은 가을 바위에 선 쇠예요. 영리하고 판단이 빨라 실전에 강하지.',
+  '酉':'일지 酉(유)는 가을 첫서리예요. 눈이 밝고 결점을 잘 잡아내는 대신 예민하단다.',
+  '戌':'일지 戌(술)은 마른 산자락의 흙이에요. 의리가 있고, 걱정이 많아도 책임은 지고 가지.',
+  '亥':'일지 亥(해)는 깊은 겨울 강물이에요. 속이 넓고 남을 품는 힘이 있어요.'
+};
+
+var PROFILE = {
+  '甲':{tag:'곧게 뻗은 큰 나무',
+    nature:'당신은 하늘로 곧게 자라는 큰 나무 같은 사람이에요. 한번 마음먹으면 뿌리부터 단단히 내리고, 끝까지 밀고 가는 뚝심이 있지요. 겉으로는 점잖아 보여도 속에는 “내가 해내겠다”는 자존심이 살아 있어요.',
+    strong:['추진력','책임감','든든한 리더십','한 우물 파는 힘'],
+    caution:'다만 나무는 잘 휘지를 못한단다. 내가 맞다고 여기면 고집을 부려서, 곁에 있는 사람이 지칠 때가 있어요.'},
+  '乙':{tag:'부드럽게 감아 오르는 넝쿨',
+    nature:'당신은 담장을 타고 부드럽게 올라가는 넝쿨 같은 사람이에요. 어디에 심어 놓아도 그 자리에서 꽃을 피우고, 사람들 틈에서도 미움받지 않고 스며들지요. 겉은 여려 보여도 뿌리는 질겨서, 웬만한 일에는 잘 꺾이지 않아요.',
+    strong:['뛰어난 적응력','섬세한 눈치','사람을 살리는 친화력','질긴 끈기'],
+    caution:'다만 남의 눈치를 너무 보다 보면 정작 내 속이 상한단다. “싫어요” 한마디를 아끼지 말렴.'},
+  '丙':{tag:'환하게 비추는 태양',
+    nature:'당신은 세상을 환하게 비추는 태양 같은 사람이에요. 속에 담아 두는 걸 못 견뎌 하고, 좋으면 좋다 싫으면 싫다가 얼굴에 그대로 쓰여요. 그래서 사람들이 당신 곁에서 답답함을 못 느끼지요. 분위기를 끌어올리는 재주가 타고났어요.',
+    strong:['화끈한 열정','시원한 표현력','분위기 장악력','앞장서는 실행력'],
+    caution:'다만 불은 확 타오르면 금방 식는 법이에요. 시작은 잘하는데 마무리에서 힘이 빠질 때가 있단다.'},
+  '丁':{tag:'은은하게 오래 타는 촛불',
+    nature:'당신은 어둠 속에서도 은은하게 오래 타는 촛불 같은 사람이에요. 겉으로 조용해 보여도 속은 생각보다 뜨겁고, 사람 마음의 결을 읽는 눈이 있어요. 말보다 분위기로 사람을 편안하게 만드는 힘이 있지요.',
+    strong:['깊은 통찰','섬세한 배려','한곳에 집중하는 힘','따뜻한 공감'],
+    caution:'다만 혼자 다 품으려다 보면 속이 먼저 상한단다. 촛불도 자기 몫의 산소가 필요한 법이야.'},
+  '戊':{tag:'듬직한 큰 산',
+    nature:'당신은 사람들이 기대어 쉬어 가는 큰 산 같은 사람이에요. 말수는 많지 않아도 어딘가 믿음이 가고, 일이 터지면 제일 먼저 자리를 지키는 사람이지요. 화려하지 않아도 시간이 지날수록 진가가 드러나요.',
+    strong:['흔들리지 않는 안정감','넓은 포용력','말보다 행동','끝까지 지키는 신용'],
+    caution:'다만 무뚝뚝해 보여서 손해를 볼 때가 있단다. 마음속 다정함을 한마디로 꺼내 보렴.'},
+  '己':{tag:'곡식을 기르는 기름진 밭',
+    nature:'당신은 씨앗을 받아 싹을 틔우는 기름진 땅 같은 사람이에요. 부지런하고 야무져서, 맡은 일은 조용히 다 해 놓고요. 사람을 키우고 살림을 챙기는 데는 누구도 못 따를 재주가 있어요.',
+    strong:['현실적인 실무 감각','야무진 살림 솜씨','사람을 돌보는 힘','꾸준한 성실'],
+    caution:'다만 속을 잘 드러내지 않아서, 가까운 사람도 서운해할 때가 있단다.'},
+  '庚':{tag:'두들겨 벼린 단단한 칼',
+    nature:'당신은 모진 불에 두들겨 벼린 칼 같은 사람이에요. 옳고 그름이 분명하고, 결정할 때 미루지 않아요. 한번 의리로 맺은 사람은 끝까지 챙기고, 일도 군더더기 없이 칼같이 해내지요.',
+    strong:['빠른 결단력','분명한 기준','의리를 지키는 힘','실행 속도'],
+    caution:'다만 칼날이 날카로워서, 무심코 던진 한마디가 사람을 벨 때가 있단다. 말은 한 박자 쉬고 하렴.'},
+  '辛':{tag:'잘 벼린 보석',
+    nature:'당신은 오래 갈고 닦은 보석 같은 사람이에요. 감각이 예민하고 예의가 발라서, 어디서든 품위를 잃지 않아요. 겉으로 떠들지 않아도 자기 자리를 정확히 알고, 디테일에서 사람을 감동시키지요.',
+    strong:['섬세한 감각','바른 태도','완성도 높이는 힘','조용한 자존심'],
+    caution:'다만 예민함이 걱정으로 번질 때가 있단다. 어제 일을 오늘까지 들고 다니지 말렴.'},
+  '壬':{tag:'막힘없이 흐르는 큰 강물',
+    nature:'당신은 큰 강물처럼 넓게 흐르는 사람이에요. 생각이 깊고 속이 넓어서 웬만한 일에 흔들리지 않아요. 막힌 곳을 만나면 돌아갈 줄도 알고, 결국 제 길을 내는 힘이 있지요.',
+    strong:['깊은 지혜','큰 그림을 보는 눈','유연한 판단','가르침을 주는 힘'],
+    caution:'다만 물은 흘러가기만 하니, 끝맺음에서 힘이 약할 때가 있단다. 마무리 날짜를 정해 두렴.'},
+  '癸':{tag:'조용히 스며드는 이슬비',
+    nature:'당신은 마른 땅을 조용히 적시는 이슬비 같은 사람이에요. 직감이 좋아서 말이 채 끝나기 전에 상대 마음을 알아채요. 나서지는 않지만 결정적인 순간에 꼭 필요한 존재가 되는, 그런 사람이지요.',
+    strong:['예리한 직관','깊은 공감','조용한 추진력','필요한 곳을 아는 눈'],
+    caution:'다만 남의 감정을 다 받아 안으면 정작 내가 젖는단다. 하루 한 번은 내 마음을 먼저 챙기렴.'}
+};
+
+var YEAR2027 = {
+  '비견':{
+    title:'나와 똑같은 기운이 들어오는 해',
+    body:'2027년은 당신과 같은 결의 기운이 들어와, 내 힘으로 밀어붙이는 맛이 생기는 해예요. 내 이름으로 시작하는 일, 내가 주인이 되는 일에 힘이 실리지요. 대신 주변에 나와 비슷한 사람이 늘어나니, 자존심 대결로 흐르면 둘 다 지친단다.',
+    caution:'내 몫과 남의 몫을 처음부터 문서로 정해 두렴. 그래야 정이 안 상해요.',
+    topic:{'신년운':'2027년은 “내가 나를 세우는” 해라, 새해 계획에 내 이름을 꼭 넣어 두렴.',
+      '재물운':'수입은 내 실력에서 나온다. 동업이나 지인 거래는 몫을 먼저 정해야 탈이 없어요.',
+      '연애운':'나와 닮은 사람에게 끌리는 해다. 서로 고집이 세니 한 발씩 양보하는 연습이 필요해요.',
+      '직업운':'내가 주도하는 프로젝트, 새 직함에 인연이 있다. 남의 일에 끼어드는 건 줄이렴.'}},
+  '겁재':{
+    title:'나눠 갖고 빼앗기는 기운이 도는 해',
+    body:'2027년은 내 것을 나눠 갖는 기운이 도는 해예요. 사람이 몰리고 인맥이 넓어지는 대신, 돈이 자주 새어 나가고 몫을 다투는 일이 생길 수 있어요. 이 기운은 막는 게 아니라 “미리 정해 두는 것”으로 다스린단다.',
+    caution:'큰돈이 오가는 자리에서는 무조건 한 번 더 확인하고, 보증·동업은 특히 조심하렴.',
+    topic:{'신년운':'2027년은 사람과 돈이 함께 움직이는 해라, “정리”가 복의 열쇠다.',
+      '재물운':'들어오는 돈보다 나가는 돈을 먼저 챙겨야 하는 해다. 지출 장부 하나만 있어도 결과가 달라요.',
+      '연애운':'인기가 늘지만 진짜와 가짜를 구별해야 하는 해다. 소개 자리는 한 번에 하나만.',
+      '직업운':'경쟁이 치열하지만 그래서 실력이 드러난다. 신의를 지킨 사람이 마지막에 남아요.'}},
+  '식신':{
+    title:'내가 낳고 기르는 기운이 흐르는 해',
+    body:'2027년은 내 안에서 뭔가를 낳아 기르는 기운이 흐르는 해예요. 만들고, 먹이고, 편안히 즐기는 기운이라 마음이 순해지고 재미가 생기지. 조급하게 밀기보다 꾸준히 키워 나가면, 겉으로 드러나지 않아도 알찬 결실이 쌓여요.',
+    caution:'편안함에 기대어 살이 찌고 일정이 늘어지지 않게, 먹는 것과 자는 시간만은 지키렴.',
+    topic:{'신년운':'2027년은 숨 고르며 키우는 해라, 벌이기보다 잘 가꾸는 쪽으로 마음을 두렴.',
+      '재물운':'맛집·먹거리·취미 쪽에서 작은 돈이 들어올 수 있다. 쌓이는 돈은 천천히 불어요.',
+      '연애운':'편안함이 매력이 되는 해다. 함께 밥 먹고 웃는 사람에게 마음이 열려요.',
+      '직업운':'실력으로 승부하는 자리보다, 꾸준히 결과를 쌓는 자리에서 복이 와요.'}},
+  '상관':{
+    title:'재주가 밖으로 터지는 기운이 들어오는 해',
+    body:'2027년은 당신 안의 재주가 밖으로 드러나는 해예요. 말재주, 표현력, 기획력이 살아나 사람들 앞에 나설 일이 생기지. 대신 그 기운이 셈이 되어 윗사람과 부딪히거나, 말 한마디로 계약이 틀어질 수도 있어요. 재주는 밖으로, 말은 안으로 아끼는 게 요령이란다.',
+    caution:'입이 열두 개가 되기 쉬운 해다. 문서로 오가고, 답장은 하루 뒤에 하렴.',
+    topic:{'신년운':'2027년은 내가 세상에 이름을 내미는 해라, 다만 말은 고르고 골라 하렴.',
+      '재물운':'재주로 버는 돈이 생긴다. 대신 크게 부풀린 투자 이야기는 믿지 말아요.',
+      '연애운':'말과 매력이 빛나는 해다. 다만 농담이 서운함이 되니, 그 사람 앞에서는 한 톤 낮춰요.',
+      '직업운':'기획·콘텐츠·발표에서 기회가 열린다. 윗사람께는 옳고 그름보다 순서를 지켜 말하렴.'}},
+  '편재':{
+    title:'뜻밖의 재물이 오가는 기운',
+    body:'2027년은 바깥에서 돈과 기회가 들고 나는 해예요. 여러 곳에 손을 대 보고, 사람을 통해 일이 들어오지. 그래서 한 가지로만 좁히면 힘들고, 몸을 조금 가볍게 만들어 두면 기회를 잡기 좋아요.',
+    caution:'쉽게 들어온 돈은 쉽게 나가니, 큰돈은 반드시 천천히 결정하렴. 빌려주는 돈은 보내는 돈으로 생각해요.',
+    topic:{'신년운':'2027년은 문을 여러 개 열어 두는 해라, 다만 잠글 문은 분명히 정하렴.',
+      '재물운':'재물의 문이 넓게 열리는 해다. 다만 한 번에 큰돈을 걸지 말고, 세 번에 나눠 움직이렴.',
+      '연애운':'밖에서 인연이 들어오는 해다. 여행·모임에서 만난 사람이 오래갈 확률이 높아요.',
+      '직업운':'몸값이 오르는 해다. 이직·부업 제안이 오면 조건표를 만들어 비교해 보렴.'}},
+  '정재':{
+    title:'성실히 모으는 기운이 들어오는 해',
+    body:'2027년은 한 푼 한 푼이 알차게 쌓이는 해예요. 요행보다 성실한 노동이 제값을 받고, 여러 해 벌여 둔 일이 서서히 수확으로 돌아오는 흐름이지. 화려하진 않아도 통장이 두꺼워지는 해란다.',
+    caution:'모으는 데만 힘쓰면 사람이 각박해 보인다. 쓸 곳은 시원하게 쓰렴.',
+    topic:{'신년운':'2027년은 쌓는 해라, 새 일을 벌이기보다 벌여 둔 것부터 거두는 쪽이 이롭다.',
+      '재물운':'정직한 수입이 가장 단단한 해다. 저축 목표를 숫자로 정해 두면 그대로 이뤄져요.',
+      '연애운':'약속을 지키는 사람에게 마음이 가는 해다. 서두르지 않아도 좋은 사람이 남아요.',
+      '직업운':'꾸준함이 평가받고 승진·인상에 인연이 있다. 이직보다 자리에서 빛나는 해예요.'}},
+  '편관':{
+    title:'나를 다스리는 강한 기운이 오는 해',
+    body:'2027년은 나를 쳐서 단단하게 만드는 기운이 오는 해예요. 책임이 무거워지고, 압박이 세지지만 그만큼 실력과 어깨가 같이 커지지. 이 기운은 사람이 아니라 일에 쓰면 위로 올라가는 힘이 되고, 사람에게 쓰면 관재로 번진단다.',
+    caution:'몸이 먼저 지친다. 잠과 식사만은 일처럼 챙기고, 다투는 자리에서는 물러서렴.',
+    topic:{'신년운':'2027년은 단단해지는 해라, 무서운 게 아니라 조여 오는 것뿐이다.',
+      '재물운':'급하게 크게 벌리면 손해가 난다. 작게 검증하고 들어가렴.',
+      '연애운':'마음을 바로 표현해야 하는 해다. 안으로 삭히면 오해가 커져요.',
+      '직업운':'책임이 곧 기회다. 어려운 자리를 맡으면 다음 해에 계급장이 달라져요.'}},
+  '정관':{
+    title:'나를 세워 주는 기운이 들어오는 해',
+    body:'2027년은 나를 반듯하게 세워 주는 기운이 들어와요. 소속과 자격, 직함 같은 “이름”이 생기기 좋은 해지. 규칙을 지키는 만큼 대우가 따라오고, 남편·아내 같은 인연의 기운도 여기서 눌러앉는단다.',
+    caution:'체면을 너무 세우면 속이 비어. 겉을 챙기되, 안은 사람으로 채우렴.',
+    topic:{'신년운':'2027년은 “자리”가 생기는 해라, 이름값을 할 수 있는 일에 마음을 두렴.',
+      '재물운':'회사·직책에서 오는 돈이 안정적이다. 부정한 이득만 피하면 크게 새지 않아요.',
+      '연애운':'결혼 이야기가 오가는 해다. 소개·맞선 운도 나쁘지 않아요.',
+      '직업운':'자격증·승진·시험에 강한 해다. 공고와 마감을 캘린더에 박아 두렴.'}},
+  '편인':{
+    title:'생각이 깊어지고 문서가 오가는 기운',
+    body:'2027년은 머릿속이 복잡해지는 만큼 생각이 깊어지는 해예요. 공부하고 정리하고 연구하는 데 힘이 실리고, 남들이 못 보는 각도를 보게 되지. 대신 걱정도 같이 깊어져서, 혼자 오래 앉아 있으면 마음이 어두워질 수 있어요.',
+    caution:'생각이 많아질수록 몸을 움직이라. 문서와 계약서는 두 번 읽으렴.',
+    topic:{'신년운':'2027년은 안으로 깊어지는 해라, 배움에 쓴 돈과 시간이 다음 해에 빛을 낸다.',
+      '재물운':'공부·자격에 투자한 돈이 수입의 씨앗이 된다. 즉흥 지출만 줄이면 안정적이에요.',
+      '연애운':'마음을 열어야 인연이 된다. 혼자만의 생각으로 상대를 단정하지 말렴.',
+      '직업운':'전문성·연구·기획 쪽에 힘이 실린다. 대신 소문에 휘둘리지 말아요.'}},
+  '정인':{
+    title:'나를 감싸 주는 기운이 들어오는 해',
+    body:'2027년은 나를 감싸고 후원해 주는 기운이 들어오는 해예요. 배움과 문서, 윗사람의 도움으로 일이 풀리고, 마음이 한결 안정되며 사는 맛이 돌아와요. 건강과 살림도 이 기운을 타고 올라온단다.',
+    caution:'편안해서 손 놓으면 뒷사람이 앞서 간다. 안정 안에서도 다음 준비를 해 두렴.',
+    topic:{'신년운':'2027년은 기대어 쉬는 해라, 다만 해가 도는 동안 모아 둘 걸 정해 두렴.',
+      '재물운':'비상금이 생기고 부동산·문서 관련 이득이 있다. 대출 서류는 꼼꼼히 읽어요.',
+      '연애운':'마음이 편안한 사람에게서 사랑이 자란다. 급하게 타오르는 인연보다 오래갈 거예요.',
+      '직업운':'스승과 후원자를 만나는 해다. 배움에 몸을 맡기면 자리가 올라와요.'}}
+};
+
+var UNSE_PER_STEM = {
+  '甲':{hint:'아침 햇빛을 5분 쬐고, 하루 한 번 큰 소리로 이름을 불러 보렴. 큰 나무는 해를 먹고 자란단다.',wang:'동쪽',color:'초록',item:'화분 하나, 초록 소품'},
+  '乙':{hint:'창가에 넝쿨 화분 하나를 두렴. 손으로 흙을 만지고 물을 주는 그 시간이 당신을 다시 폅니다.',wang:'동쪽',color:'연두',item:'넝쿨 화분, 식물 물뿌리개'},
+  '丙':{hint:'아침에 커튼을 확 젖히고 해를 10분 맞으렴. 태양 기운은 “빛을 보는 습관”으로 채운단다.',wang:'남쪽',color:'붉은색',item:'따뜻한 조명, 붉은 소품'},
+  '丁':{hint:'저녁에 촛불이나 은은한 조명을 켜고 10분만 아무것도 안 하렴. 그 조용한 불이 당신의 방전을 채워요.',wang:'남쪽',color:'따뜻한 주황',item:'촛불, 작은 무드등'},
+  '戊':{hint:'산이나 언덕, 아니면 흙길을 20분만 걸어 보렴. 발바닥으로 흙을 느끼면 뿌리가 다시 내려요.',wang:'중앙',color:'노랑·베이지',item:'황토볼, 도자기 그릇'},
+  '己':{hint:'밥 한 끼를 정성껏 차려 제대로 먹으렴. 텃밭이나 허브 하나 키우는 것도 큰 약이 됩니다.',wang:'중앙',color:'노랑·아이보리',item:'허브 화분, 살림 그릇'},
+  '庚':{hint:'찬물로 세수하고, 하루 한 번 “고맙습니다”를 소리 내어 말해 보렴. 쇠는 불에 달궈야 쓸모 있는 칼이 된단다.',wang:'서쪽',color:'흰색·은색',item:'금속 시계, 흰 손수건'},
+  '辛':{hint:'좋은 향을 한 번 피우고, 손톱·옷매무새를 반듯이 하렴. 보석은 다듬는 만큼 빛이 살아난단다.',wang:'서쪽',color:'흰색·펄',item:'은 소품, 좋은 향'},
+  '壬':{hint:'하루 15분 따뜻한 물에 몸을 담그고, 큰 물을 보러 한번 나가렴. 강물은 멈추지 않아야 강이에요.',wang:'북쪽',color:'검정·짙은 파랑',item:'물그릇, 파란 수건'},
+  '癸':{hint:'물 한 잔을 천천히 마시고, 잠들기 전 오늘 마음에 남은 걸 종이에 한 줄 써 보렴. 비는 흘려보내야 다음 비가 온단다.',wang:'북쪽',color:'검정·연파랑',item:'이슬 화분, 유리컵'}
+};
+
+/* =========================================================
+   4번 카드 · 천을귀인(天乙貴人)
+   고전 가결: 甲戊庚牛羊 · 乙己鼠猴鄉 · 丙丁猪鷄位 · 壬癸兔蛇藏 · 六辛逢馬虎
+   ========================================================= */
+var CHEONEUL = {
+  '甲':[1, 7],   // 丑(축) · 未(미)
+  '乙':[0, 8],   // 子(자) · 申(신)
+  '丙':[11, 9],  // 亥(해) · 酉(유)
+  '丁':[11, 9],  // 亥(해) · 酉(유)
+  '戊':[1, 7],   // 丑(축) · 未(미)
+  '己':[0, 8],   // 子(자) · 申(신)
+  '庚':[1, 7],   // 丑(축) · 未(미)
+  '辛':[6, 2],   // 午(오) · 寅(인)
+  '壬':[3, 5],   // 卯(묘) · 巳(사)
+  '癸':[3, 5]    // 卯(묘) · 巳(사)
+};
+
+var TTIS = [
+  {n:'쥐띠', e:'🐭'}, {n:'소띠', e:'🐮'}, {n:'호랑이띠', e:'🐯'}, {n:'토끼띠', e:'🐰'},
+  {n:'용띠', e:'🐲'}, {n:'뱀띠', e:'🐍'}, {n:'말띠', e:'🐴'}, {n:'양띠', e:'🐑'},
+  {n:'원숭이띠', e:'🐵'}, {n:'닭띠', e:'🐔'}, {n:'개띠', e:'🐶'}, {n:'돼지띠', e:'🐷'}
+];
+
+/* 귀인 띠 사람의 성향 (지지 12종) */
+var GUININ_NOTE = {
+  '子':'쥐띠 귀인은 밤눈이 밝은 사람이야. 말수는 적은데 셈이 빠르고, 남들이 놓친 자리를 먼저 알아채지. 나서지 않고 뒤에서 조용히 도와주는 타입이란다.',
+  '丑':'소띠 귀인은 말없이 옆을 지키는 사람이야. 약속을 어기지 않고 한번 맡은 일은 끝까지 해내지. 화려하진 않아도 그 사람이 있는 자리는 일이 땅에 떨어지지 않아.',
+  '寅':'호랑이띠 귀인은 앞장서서 길을 여는 사람이야. 겁이 없고 결단이 빨라서, 당신이 망설일 때 등 뒤를 밀어 주는 사람이지.',
+  '卯':'토끼띠 귀인은 감각이 밝고 사람을 편하게 만드는 사람이야. 어색한 자리도 부드럽게 풀어 주고, 당신 이야기를 끝까지 들어 주지.',
+  '辰':'용띠 귀인은 그릇이 큰 사람이야. 담아 두는 힘이 있고 보는 눈이 커서, 당신이 작게 여기는 일을 크게 봐 주는 사람이지.',
+  '巳':'뱀띠 귀인은 눈치가 빠른 사람이야. 사람 마음을 읽는 재주가 있어서, 당신이 말하지 않아도 필요한 걸 먼저 챙겨 주지.',
+  '午':'말띠 귀인은 열정이 앞서는 사람이야. 당신이 지쳐 있을 때 불을 다시 붙여 주고, 옆에서 같이 뛰어 줄 사람이지.',
+  '未':'양띠 귀인은 정이 많고 챙기는 사람이야. 밥 한 끼 챙기고 안부 묻는 사이에 일이 풀리는, 살가운 귀인이지.',
+  '申':'원숭이띠 귀인은 머리 회전이 빠른 사람이야. 막힌 문제를 비켜 가는 길을 잘 찾아서, 당신이 못 보던 답을 내밀어 주지.',
+  '酉':'닭띠 귀인은 눈이 밝고 야윈 사람이야. 틀린 것을 정확히 짚어 주고, 마감을 놓치지 않게 붙잡아 주는 고마운 사람이지.',
+  '戌':'개띠 귀인은 의리가 있는 사람이야. 당신이 잘될 때보다 어려울 때 더 가까이 오는 사람, 그게 개띠 귀인이란다.',
+  '亥':'돼지띠 귀인은 속이 넓은 사람이야. 당신 실수도 웃어넘기고, 옆에서 편하게 기대어 쉬게 해 주지.'
+};
+
+/* 일간별 · 주제별 ‘이것만 열면 풀리는 한 끗’ (2027년에 힘을 실을 방향) */
+var HANKKIT = {
+  '甲':{
+    '신년운':'2027년엔 힘을 ‘심는 쪽’에 실어라. 소띠·양띠 사람에게 새해 계획을 말로 꺼내 놓으렴. 혼자 세운 계획은 흔들려도, 그 사람 앞에서 말한 계획은 뿌리가 내려 해가 갈수록 자란단다.',
+    '재물운':'2027년엔 힘을 ‘모으는 쪽’에 실어라. 양띠 사람과 통장 하나를 같이 들여다보는 습관만 붙여도 새는 돈이 잡힌다. 크게 버는 것보다 새지 않게 하는 게 먼저란다.',
+    '연애운':'2027년엔 힘을 ‘소개’에 실어라. 소띠·양띠 사람에게 부탁해 보렴. 그 사람이 데려온 인연이 유난히 오래 가는 해란다.',
+    '직업운':'2027년엔 힘을 ‘한 우물’에 실어라. 미월(양력 7~8월)에 문이 열리니, 그전까지 실력을 쌓아 두고 그때 한 번에 내밀렴.'},
+  '乙':{
+    '신년운':'2027년엔 힘을 ‘사람 곁에 붙는 쪽’에 실어라. 쥐띠·원숭이띠 사람 옆자리를 지키렴. 당신이 못 여는 문을 그 사람이 옆에서 열어 준단다.',
+    '재물운':'2027년엔 힘을 ‘작게 여러 번’에 실어라. 원숭이띠 사람과 셈을 한 번 맞춰 보고, 새는 곳 하나만 막아도 통장이 달라져.',
+    '연애운':'2027년엔 힘을 ‘먼저 한 발’에 실어라. 쥐띠·원숭이띠 사람이 다리를 놓아 줄 테니, 그때 망설이지 말렴.',
+    '직업운':'2027년엔 힘을 ‘옮기는 쪽’에 실어라. 새 자리 제안은 원숭이띠 사람을 통해 들어올 확률이 높구나.'},
+  '丙':{
+    '신년운':'2027년엔 힘을 ‘밖으로 드러내는 쪽’에 실어라. 닭띠·돼지띠 사람 앞에서 당신 이름을 걸고 말해 보렴. 그 자리가 다음 문이 된단다.',
+    '재물운':'2027년엔 힘을 ‘드러난 곳’에 실어라. 닭띠 사람에게 장부를 보여 주고 새는 돈을 같이 세어 보렴. 숨기면 더 새는 법이야.',
+    '연애운':'2027년엔 힘을 ‘모임’에 실어라. 돼지띠 사람이 부르는 자리에 나가 보렴. 웃다가 마음이 붙는 사람이 거기 있단다.',
+    '직업운':'2027년엔 힘을 ‘앞에 나서는 자리’에 실어라. 발표·강의·영업처럼 사람을 마주하는 자리에서 복이 터지는 해야.'},
+  '丁':{
+    '신년운':'2027년은 당신 같은 촛불이 한 번 더 밝아지는 해다. 힘은 ‘한곳에 오래’ 실어라. 돼지띠 사람 곁에서 조용히 익힌 것이 해 말에 빛을 낸다.',
+    '재물운':'2027년엔 힘을 ‘숨은 곳’에 실어라. 닭띠 사람과 꼼꼼히 따져 보고, 작아도 확실한 것만 챙기렴. 크게 걸면 촛불이 꺼진다.',
+    '연애운':'2027년엔 힘을 ‘천천히’에 실어라. 돼지띠 사람이 놓아 준 자리에서 시작한 인연이 유난히 오래 간다.',
+    '직업운':'2027년엔 힘을 ‘전문성’에 실어라. 자격·연구·기획처럼 깊이 파는 자리에서 그 해에 이름이 난다.'},
+  '戊':{
+    '신년운':'2027년엔 힘을 ‘지키는 쪽’에 실어라. 벌이기보다 이미 가진 것을 단단히 하렴. 양띠 사람이 그 일을 옆에서 받쳐 준다.',
+    '재물운':'2027년엔 힘을 ‘땅’에 실어라. 소띠 사람과 부동산·저축 이야기를 나눠 보고, 큰 결정은 미월(7~8월)로 미뤄 두렴.',
+    '연애운':'2027년엔 힘을 ‘오래 아는 사이’에 실어라. 소띠·양띠 사람이 다리를 놓는 자리를 피하지 말렴.',
+    '직업운':'2027년엔 힘을 ‘자리를 지키는 쪽’에 실어라. 옮기기보다 한 단계 올라서는 게 이로운 해다.'},
+  '己':{
+    '신년운':'2027년엔 힘을 ‘가꾸는 쪽’에 실어라. 새로 벌이지 말고 벌여 둔 것을 돌보렴. 원숭이띠 사람이 요령을 알려 준다.',
+    '재물운':'2027년엔 힘을 ‘살림’에 실어라. 쥐띠 사람과 지출을 다잡아 보렴. 작은 습관 하나가 그 해 통장을 바꾼다.',
+    '연애운':'2027년엔 힘을 ‘챙기는 사이’에 실어라. 쥐띠·원숭이띠 사람이 놓아 준 자리를 소홀히 하지 말렴.',
+    '직업운':'2027년엔 힘을 ‘실무’에 실어라. 시킨 일을 넘겨받아 끝까지 해내는 사람이 그 해에 대접받는단다.'},
+  '庚':{
+    '신년운':'2027년엔 힘을 ‘벼리는 쪽’에 실어라. 새 일을 벌이기보다, 이미 잡은 것을 날카롭게 다듬으렴. 양띠 사람이 그 벼림을 봐 준다.',
+    '재물운':'2027년엔 힘을 ‘칼같이 정하는 쪽’에 실어라. 소띠·양띠 사람과 몫을 문서로 정해 두면 그 해에 새는 돈이 없다.',
+    '연애운':'2027년엔 힘을 ‘한 박자 쉬는 쪽’에 실어라. 소띠·양띠 사람이 다리를 놓으면, 그때는 말을 아끼고 들어 주렴.',
+    '직업운':'2027년엔 힘을 ‘결단’에 실어라. 미월(7~8월)에 들어오는 제안은 미루지 말고 조건표 만들어 바로 답하렴.'},
+  '辛':{
+    '신년운':'2027년엔 힘을 ‘다듬는 쪽’에 실어라. 서두르면 보석에 흠이 난다. 말띠·호랑이띠 사람이 그 흠을 봐 준다.',
+    '재물운':'2027년엔 힘을 ‘값을 올리는 쪽’에 실어라. 말띠 사람과 당신 값어치를 다시 매겨 보렴. 그 해에 제값을 받는다.',
+    '연애운':'2027년엔 힘을 ‘용기’에 실어라. 호랑이띠 사람이 등 떠밀면 그때는 도망가지 말렴.',
+    '직업운':'2027년엔 힘을 ‘완성도’에 실어라. 말띠·호랑이띠 사람 앞에서 결과물을 내밀면, 그 자리가 다음 자리를 부른다.'},
+  '壬':{
+    '신년운':'2027년엔 힘을 ‘흐르게 두는 쪽’에 실어라. 막히면 돌아가렴. 토끼띠·뱀띠 사람이 우회로를 알려 준다.',
+    '재물운':'2027년엔 힘을 ‘넓게 보는 쪽’에 실어라. 뱀띠 사람과 큰 그림을 짜 보렴. 작은 이익보다 큰 흐름이 남는 해다.',
+    '연애운':'2027년엔 힘을 ‘물처럼 스며드는 쪽’에 실어라. 토끼띠 사람이 부르는 자리에 나가 보렴. 서두르지 않아도 붙는 사람이 있다.',
+    '직업운':'2027년엔 힘을 ‘가르치는 쪽’에 실어라. 뱀띠·토끼띠 사람을 통해 후원이 들어오니 배움을 아끼지 말렴.'},
+  '癸':{
+    '신년운':'2027년엔 힘을 ‘촉을 세우는 쪽’에 실어라. 직감이 맞는 해니 이상하다 싶으면 그 자리를 피하렴. 뱀띠 사람이 그 촉을 믿어 준다.',
+    '재물운':'2027년엔 힘을 ‘새는 곳을 막는 쪽’에 실어라. 토끼띠 사람과 고정지출을 세어 보렴. 그것만으로 그 해 살림이 편해진다.',
+    '연애운':'2027년엔 힘을 ‘한마디 더’에 실어라. 뱀띠 사람이 다리를 놓으면, 그때는 속마음을 한 줄 더 꺼내렴.',
+    '직업운':'2027년엔 힘을 ‘남을 돕는 자리’에 실어라. 돌보고 챙기는 일이 그 해에 당신 이름을 올려 준다.'}
+};
+
+/* =========================================================
+   렌더링
+   ========================================================= */
+var form = document.getElementById('sajuForm');
+var selY = document.getElementById('year');
+var selM = document.getElementById('month');
+var selD = document.getElementById('day');
+var selH = document.getElementById('hour');
+var gender = '여';
+var topic = '신년운';
+
+(function initSelects(){
+  var now = 2026;
+  var o = '<option value="">년</option>';
+  for (var yy = now; yy >= 1930; yy--) o += '<option value="'+yy+'">'+yy+'년</option>';
+  selY.innerHTML = o;
+  o = '<option value="">월</option>';
+  for (var mm = 1; mm <= 12; mm++) o += '<option value="'+mm+'">'+mm+'월</option>';
+  selM.innerHTML = o;
+  o = '<option value="">일</option>';
+  for (var dd = 1; dd <= 31; dd++) o += '<option value="'+dd+'">'+dd+'일</option>';
+  selD.innerHTML = o;
+
+  var names = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  var ranges = ['23:00~00:59','01:00~02:59','03:00~04:59','05:00~06:59','07:00~08:59','09:00~10:59',
+                '11:00~12:59','13:00~14:59','15:00~16:59','17:00~18:59','19:00~20:59','21:00~22:59'];
+  o = '<option value="-1">태어난 시간 모름</option>';
+  for (var i = 0; i < 12; i++) o += '<option value="'+i+'">'+names[i]+'시 ('+ranges[i]+')</option>';
+  selH.innerHTML = o;
+})();
+
+document.getElementById('genderSeg').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+  b.classList.add('on'); gender = b.getAttribute('data-g');
+});
+document.getElementById('topicChips').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  [].forEach.call(this.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+  b.classList.add('on'); topic = b.getAttribute('data-t');
+});
+selY.addEventListener('change', fixDays);
+selM.addEventListener('change', fixDays);
+function fixDays(){
+  var y = +selY.value, m = +selM.value;
+  if (!y || !m) return;
+  var last = new Date(y, m, 0).getDate();
+  if (+selD.value > last) selD.value = last;
+  [].forEach.call(selD.options, function(op){
+    if (op.value) op.disabled = (+op.value > last);
+  });
+}
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var errBox = document.getElementById('errBox');
+  var y = +selY.value, m = +selM.value, d = +selD.value;
+  if (!y || !m || !d){
+    errBox.textContent = '생년월일을 년·월·일 모두 골라 주세요.';
+    errBox.classList.add('show');
+    return;
+  }
+  var test = new Date(y, m - 1, d);
+  if (test.getFullYear() !== y || test.getMonth() !== m - 1 || test.getDate() !== d){
+    errBox.textContent = '달력에 없는 날짜예요. 다시 확인해 주세요.';
+    errBox.classList.add('show');
+    return;
+  }
+  errBox.classList.remove('show');
+  var hourIdx = +selH.value;
+  if (hourIdx < 0) hourIdx = null;
+  render(y, m, d, hourIdx, document.getElementById('name').value.trim());
+});
+
+document.getElementById('againBtn').addEventListener('click', function(){
+  document.getElementById('screenResult').classList.add('hidden');
+  document.getElementById('screenInput').classList.remove('hidden');
+  window.scrollTo(0, 0);
+});
+
+function pillarCard(label, g, isDay, isMissing){
+  if (isMissing){
+    return '<div class="pc miss"><div class="t">'+label+'</div><div class="hz">—</div><div class="kr">시간 모름</div>' +
+           '<div class="badges"><span class="badge-el">?</span></div></div>';
+  }
+  var s = STEMS[g.stem], b = BRANCHES[g.branch];
+  return '<div class="pc'+(isDay?' day':'')+'">' +
+    '<div class="t">'+label+'</div>' +
+    '<div class="hz">'+s.h+'<br>'+b.h+'</div>' +
+    '<div class="kr">'+s.k+b.k+'</div>' +
+    '<div class="badges"><span class="badge-el" style="color:'+EL_COLOR[s.el]+'">'+s.el+'</span>' +
+    '<span class="badge-el" style="color:'+EL_COLOR[b.el]+'">'+b.el+'</span></div>' +
+    '</div>';
+}
+
+function elCounts(sj){
+  var c = {목:0, 화:0, 토:0, 금:0, 수:0};
+  var pillars = [sj.year, sj.month, sj.day];
+  if (sj.hour) pillars.push(sj.hour);
+  pillars.forEach(function(p){
+    c[STEMS[p.stem].el] += 1;
+    c[BRANCHES[p.branch].el] += 1;
+  });
+  return c;
+}
+
+function render(y, m, d, hourIdx, name){
+  var sj = calcSaju(y, m, d, hourIdx);
+  var dayS = STEMS[sj.day.stem], dayB = BRANCHES[sj.day.branch];
+  var prof = PROFILE[dayS.h];
+
+  /* ---- 머리 ---- */
+  var who = name ? name : '당신';
+  document.getElementById('resName').innerHTML = name
+      ? '<em>'+esc(name)+'</em>님의 사주'
+      : '당신의 사주';
+  var meta = '양력 ' + y + '년 ' + m + '월 ' + d + '일 · ' + gender + '성 · ';
+  meta += (hourIdx === null) ? '태어난 시간 <b>모름</b>' : selH.options[selH.selectedIndex].text.replace(/ \(.+\)/, '') + ' <b>' + gzKr(sj.hour.stem, sj.hour.branch) + '</b>';
+  document.getElementById('resMeta').innerHTML = meta;
+
+  /* ---- 사주팔자 ---- */
+  document.getElementById('pillars').innerHTML =
+    pillarCard('연주', sj.year, false, false) +
+    pillarCard('월주', sj.month, false, false) +
+    pillarCard('일주', sj.day, true, false) +
+    pillarCard('시주', sj.hour, false, !sj.hour);
+  document.getElementById('resNote').textContent = (hourIdx === null)
+    ? '시간을 몰라도 세 기둥이면 충분히 볼 수 있어요. 나머지 한 기둥은 풀 리포트에서 비워 둔 채로 짚어 드립니다.'
+    : '입춘·절입을 기준으로 계산한 만세력입니다.';
+
+  /* ---- 1. 기질 ---- */
+  document.getElementById('s1title').innerHTML = '타고난 기질 <span>·</span> ' + esc(prof.tag) +
+     '<small>일간(日干) ' + dayS.h + '(' + dayS.k + ') · ' + dayS.yy + '의 ' + dayS.el + '</small>';
+  var s1 = '<p class="body-txt">당신 사주의 중심은 <b>일간 ' + dayS.h + '(' + dayS.k + ')</b>, ' +
+           '바로 <span class="hl">' + esc(prof.tag) + '</span>이에요.</p>' +
+           '<p class="body-txt">' + esc(prof.nature) + '</p>' +
+           '<p class="body-txt">' + esc(BRANCH_NOTE[dayB.h]) + '</p>' +
+           '<div class="klist">' + prof.strong.map(function(k){ return '<span>'+esc(k)+'</span>'; }).join('') + '</div>' +
+           '<p class="body-txt">' + esc(prof.caution) + '</p>';
+  var counts = elCounts(sj);
+  var total = hourIdx === null ? 6 : 8;
+  var maxEl = EL_ORDER[0], minEl = EL_ORDER[0];
+  EL_ORDER.forEach(function(e){
+    if (counts[e] > counts[maxEl]) maxEl = e;
+    if (counts[e] < counts[minEl]) minEl = e;
+  });
+  var bars = '<div class="oli-wrap"><div class="oli-h"><b>오행의 균형</b><span>' + total + '글자 기준</span></div>';
+  EL_ORDER.forEach(function(e){
+    var w = Math.round(counts[e] / 4 * 100);
+    bars += '<div class="oli"><div class="n" style="color:'+EL_COLOR[e]+'">'+e+'</div>' +
+            '<div class="bar"><i style="width:'+w+'%;background:'+EL_COLOR[e]+'"></i></div>' +
+            '<div class="v">'+counts[e]+'</div></div>';
+  });
+  bars += '</div>';
+  var balLine;
+  if (counts[minEl] === 0){
+    balLine = '여섯 글자 가운데 <b>' + maxEl + '</b>이 ' + counts[maxEl] + '개로 가장 많고, <b>' + minEl + '</b>은 한 글자도 없구나. ' +
+      '비어 있는 ' + minEl + ' 기운은 생활 속에서 채워 주면 마음이 한결 편해진단다.';
+  } else if (counts[maxEl] - counts[minEl] >= 3){
+    balLine = '<b>' + maxEl + '</b>이 ' + counts[maxEl] + '개로 유난히 세고 <b>' + minEl + '</b>은 ' + counts[minEl] + '개로 여리구나. ' +
+      '센 기운을 살리되 ' + minEl + '을 조금 보태 주면 균형이 잡힌단다.';
+  } else {
+    balLine = '오행이 ' + maxEl + ' 쪽으로 조금 기울었지만 크게 치우치지는 않았구나. ' +
+      '다섯 기운이 고루 도는 편이라 어디서든 굴러가는 사람이란다.';
+  }
+  s1 += '<div style="margin:14px 0 0">' + bars + '<p class="body-txt" style="font-size:13.2px">' + balLine + '</p></div>';
+  document.getElementById('s1body').innerHTML = s1;
+
+  /* ---- 2. 2027 정미년 ---- */
+  var ss = sipSeong(dayS.el, dayS.yy, '화', '음');   // 丁 = 火, 陰
+  var Y = YEAR2027[ss];
+  var s2 = '<p class="body-txt">2027년은 <b>정미(丁未)년</b>, 촛불 같은 <b>정화(丁火)</b>와 기름진 <b>미토(未土)</b>가 함께 오는 해예요. ' +
+           '당신 사주에서는 이 기운이 <span class="hl">' + ss + '</span>으로 들어오지.</p>' +
+           '<p class="body-txt">' + esc(Y.body) + '</p>' +
+           '<p class="quote">' + esc(Y.topic[topic]) + '</p>' +
+           '<p class="body-txt" style="margin-top:11px">' + esc(Y.caution) + '</p>';
+  document.getElementById('s2sub').textContent = '정화(丁火)가 들어오는 해 · ' + ss + '의 흐름';
+  document.getElementById('s2body').innerHTML = s2;
+
+  /* ---- 3. 개운 ---- */
+  var U = UNSE_PER_STEM[dayS.h];
+  var wonder = EL_DIR[minEl], wcolor = EL_COLORNAME[minEl];
+  var s3 = '<div class="tip"><div class="ico">🕯️</div><p>' + esc(U.hint) + '</p></div>' +
+           '<p class="body-txt" style="margin-top:12px">그리고 당신에게 여린 <b>' + minEl + '</b> 기운을 보태 보렴. ' +
+           '가까운 곳은 <b>' + wonder + '</b>, 색은 <b>' + wcolor + '</b>, 곁에 두면 좋은 건 <b>' + U.item + '</b>이란다. ' +
+           '큰 것 말고, 오늘 하나만 바꿔 보렴.</p>';
+  document.getElementById('s3body').innerHTML = s3;
+
+  /* ---- 4. 천을귀인과 복이 트이는 틈 ---- */
+  var GL = CHEONEUL[dayS.h];
+  var gNames = GL.map(function(b){ return TTIS[b].n; }).join('·');
+  var pil = [{l:'연지', b:sj.year.branch}, {l:'월지', b:sj.month.branch}, {l:'일지', b:sj.day.branch}];
+  if (sj.hour) pil.push({l:'시지', b:sj.hour.branch});
+  function whereGuin(b){
+    for (var i = 0; i < pil.length; i++) if (pil[i].b === b) return pil[i].l;
+    return null;
+  }
+  var gCards = GL.map(function(b){
+    var w = whereGuin(b);
+    return '<div class="guin' + (w ? ' on' : '') + '"><div class="em">' + TTIS[b].e + '</div>' +
+           '<div class="nm">' + TTIS[b].n + '</div>' +
+           '<div class="el">' + BRANCHES[b].h + '(' + BRANCHES[b].k + ') · ' + BRANCHES[b].el + '</div>' +
+           (w ? '<div class="in">이미 ' + w + '에 앉음</div>' : '') + '</div>';
+  }).join('');
+
+  function josa(k, withB, withoutB){
+    var c = k.charCodeAt(k.length - 1);
+    return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 > 0) ? withB : withoutB;
+  }
+  var glHan = GL.map(function(b){ return BRANCHES[b].h + '(' + BRANCHES[b].k + ')'; });
+
+  var s4 = '<p class="body-txt">옛사람들은 사주에 <b>천을귀인(天乙貴人)</b>이 있으면 “하늘이 보내 준 사람”을 만난다고 했단다. 어려울 때 손을 잡아 주고, 막힌 길에서 옆문을 열어 주는 사람. 복은 혼자 오지 않고 <span class="hl">사람의 얼굴</span>을 하고 온단다.</p>' +
+    '<p class="body-txt">당신 일간 <b>' + dayS.h + '(' + dayS.k + ')</b>의 천을귀인은 <b>' + glHan[0] +
+      '</b>' + josa(BRANCHES[GL[0]].k, '과', '와') + ' <b>' + glHan[1] +
+      '</b> — 그러니까 <span class="hl">' + gNames + '</span>란다.</p>' +
+    '<div class="guin-grid">' + gCards + '</div>' +
+    GL.map(function(b){
+      return '<p class="body-txt"><b>' + TTIS[b].n + '</b>(' + BRANCHES[b].h + ') — ' +
+             esc(GUININ_NOTE[BRANCHES[b].h]) + '</p>';
+    }).join('');
+
+  var inSaju = GL.filter(function(b){ return whereGuin(b); });
+  if (inSaju.length){
+    s4 += '<p class="body-txt">그런데 당신 사주엔 이미 ' +
+      inSaju.map(function(b){
+        var pos = pil.filter(function(x){ return x.b === b; })
+                     .map(function(x){ return x.l; }).join('·');
+        return '<b>' + glHan[GL.indexOf(b)] + '</b>' + josa(BRANCHES[b].k, '이 ', '가 ') + pos;
+      }).join(', ') +
+      '에 앉아 있구나. 복의 틈이 처음부터 열려 있던 사주야. 귀인은 멀리 있지 않으니, ' +
+      gNames + ' 중 한 사람만 곁에 붙들어도 한 해가 달라진단다.</p>';
+  } else {
+    s4 += '<p class="body-txt">당신 사주엔 아직 귀인 띠가 앉아 있지 않구나. 그렇다고 복이 없는 게 아니라, ' +
+      '복이 <b>사람으로 들어와야 틈이 열린다</b>는 뜻이야. ' + gNames +
+      ' 사람을 만나면 먼저 밥 한 끼 사고, 오래 곁에 두렴.</p>';
+  }
+  if (GL.indexOf(7) >= 0){
+    s4 += '<p class="body-txt">게다가 2027년 정미년의 <b>미(未)</b>가 바로 당신 귀인이라, 내년은 ' +
+      '<span class="hl">귀인이 해(年)로 들어오는 해</span>야. 큰일을 시작한다면 미월(양력 7~8월)을 달력에 표시해 두렴.</p>';
+  }
+
+  var hk = (HANKKIT[dayS.h] || {})[topic] || '2027년엔 일을 크게 벌이기보다 잡은 것을 다듬는 쪽에 힘을 실으렴. 그래야 다음 해가 편하단다.';
+  s4 += '<div class="hankkit"><span class="hk-label">2027 · 이것만 열면 풀리는 한 끗 — ' + esc(topic) + '</span>' +
+        '<p>' + esc(hk) + '</p></div>' +
+        '<p class="body-txt">복은 큰일에서 오지 않아. 밥 한 끼, 안부 한 통, 소개 한 번 — 그 작은 틈으로 사람이 들어오고, 그 사람이 복을 들고 온단다.</p>';
+  document.getElementById('s4sub').textContent = '일간 ' + dayS.h + '(' + dayS.k + ')의 천을귀인 · ' + gNames;
+  document.getElementById('s4body').innerHTML = s4;
+
+  document.getElementById('resFoot').innerHTML = '<b>다올 사주</b> · 만세력(입춘·절입) 기준 ' +
+    (hourIdx === null ? '3기둥' : '4기둥') + ' 계산<br>재미와 참고를 위한 풀이이며, 선택은 언제나 당신의 몫입니다.';
+
+  document.getElementById('screenInput').classList.add('hidden');
+  document.getElementById('screenResult').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+function sipSeong(dayEl, dayYY, targetEl, targetYY){
+  var same = (dayYY === targetYY);
+  if (dayEl === targetEl) return same ? '비견' : '겁재';
+  if (SAENG[dayEl] === targetEl) return same ? '식신' : '상관';
+  if (GEUK[dayEl] === targetEl) return same ? '편재' : '정재';
+  if (GEUK[targetEl] === dayEl) return same ? '편관' : '정관';
+  if (SAENG[targetEl] === dayEl) return same ? '편인' : '정인';
+  return '비견';
+}
+</script>
+</body>
+</html>
