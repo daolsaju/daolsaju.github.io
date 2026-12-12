@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#152238">
 <title>다올 사주 · 무료 맛보기 사주</title>
+<meta name="description" content="생년월일만으로 할머니가 짚어 주는 타고난 기질과 2027년 흐름. 다올 사주의 무료 맛보기 사주를 지금 확인해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="다올 사주">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://daolsaju.github.io/">
+<meta property="og:title" content="다올 사주 · 무료 맛보기 사주">
+<meta property="og:description" content="생년월일만으로 할머니가 짚어 주는 타고난 기질과 2027년 흐름">
+<meta property="og:image" content="https://daolsaju.github.io/og-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="다올 사주 — 무료 맛보기 사주, 생년월일만으로 할머니가 짚어 주는 타고난 기질과 2027년 흐름">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="다올 사주 · 무료 맛보기 사주">
+<meta name="twitter:description" content="생년월일만으로 할머니가 짚어 주는 타고난 기질과 2027년 흐름">
+<meta name="twitter:image" content="https://daolsaju.github.io/og-share.png">
 <style>
   :root{
     --navy:#152238; --navy2:#1E3050; --navy3:#0E1728;
@@ -427,6 +443,12 @@ var BRANCHES = [
   {h:'亥', k:'해', el:'수'}
 ];
 var EL_ORDER = ['목','화','토','금','수'];
+
+/* 받침 유무에 따라 조사를 골라 주는 도우미 (예: 수+가, 목+이, 수+를, 목+을) */
+function josa(k, withB, withoutB){
+  var c = k.charCodeAt(k.length - 1);
+  return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 > 0) ? withB : withoutB;
+}
 var EL_COLOR = {목:'#4C8C5A', 화:'#C4573F', 토:'#B8892F', 금:'#7C8592', 수:'#3E5F86'};
 var EL_DIR   = {목:'동쪽', 화:'남쪽', 토:'중앙', 금:'서쪽', 수:'북쪽'};
 var EL_COLORNAME = {목:'초록', 화:'붉은색', 토:'노랑', 금:'흰색·은색', 수:'검정·파랑'};
@@ -939,13 +961,14 @@ function render(y, m, d, hourIdx, name){
             '<div class="v">'+counts[e]+'</div></div>';
   });
   bars += '</div>';
+  var totalKr = (total === 8) ? '여덟' : '여섯';
   var balLine;
   if (counts[minEl] === 0){
-    balLine = '여섯 글자 가운데 <b>' + maxEl + '</b>이 ' + counts[maxEl] + '개로 가장 많고, <b>' + minEl + '</b>은 한 글자도 없구나. ' +
+    balLine = totalKr + ' 글자 가운데 <b>' + maxEl + '</b>' + josa(maxEl, '이', '가') + ' ' + counts[maxEl] + '개로 가장 많고, <b>' + minEl + '</b>' + josa(minEl, '은', '는') + ' 한 글자도 없구나. ' +
       '비어 있는 ' + minEl + ' 기운은 생활 속에서 채워 주면 마음이 한결 편해진단다.';
   } else if (counts[maxEl] - counts[minEl] >= 3){
-    balLine = '<b>' + maxEl + '</b>이 ' + counts[maxEl] + '개로 유난히 세고 <b>' + minEl + '</b>은 ' + counts[minEl] + '개로 여리구나. ' +
-      '센 기운을 살리되 ' + minEl + '을 조금 보태 주면 균형이 잡힌단다.';
+    balLine = '<b>' + maxEl + '</b>' + josa(maxEl, '이', '가') + ' ' + counts[maxEl] + '개로 유난히 세고 <b>' + minEl + '</b>' + josa(minEl, '은', '는') + ' ' + counts[minEl] + '개로 여리구나. ' +
+      '센 기운을 살리되 ' + minEl + josa(minEl, '을', '를') + ' 조금 보태 주면 균형이 잡힌단다.';
   } else {
     balLine = '오행이 ' + maxEl + ' 쪽으로 조금 기울었지만 크게 치우치지는 않았구나. ' +
       '다섯 기운이 고루 도는 편이라 어디서든 굴러가는 사람이란다.';
@@ -990,10 +1013,6 @@ function render(y, m, d, hourIdx, name){
            (w ? '<div class="in">이미 ' + w + '에 앉음</div>' : '') + '</div>';
   }).join('');
 
-  function josa(k, withB, withoutB){
-    var c = k.charCodeAt(k.length - 1);
-    return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 > 0) ? withB : withoutB;
-  }
   var glHan = GL.map(function(b){ return BRANCHES[b].h + '(' + BRANCHES[b].k + ')'; });
 
   var s4 = '<p class="body-txt">옛사람들은 사주에 <b>천을귀인(天乙貴人)</b>이 있으면 “하늘이 보내 준 사람”을 만난다고 했단다. 어려울 때 손을 잡아 주고, 막힌 길에서 옆문을 열어 주는 사람. 복은 혼자 오지 않고 <span class="hl">사람의 얼굴</span>을 하고 온단다.</p>' +
