@@ -975,6 +975,68 @@ var MI_MONTH_NOTE = {
   none:'7~8월(미월)은 해의 기운이 한 번 꺾이는 때야. 이때 정한 것을 가을에 펼친다고 생각하면 마음이 편해.'
 };
 
+/* ---------- 신년운 · 「이 해에 조심할 것」 2번째 줄 ----------
+   일지와 미(未)의 관계(육합·충·삼합·형·같은 글자·무관), 월지와 미의 관계,
+   일간 오행이 미토를 어떻게 쓰는지에 따라 문장을 통째로 바꾼다. */
+function brTag(b){ return '<b>' + BRANCHES[b].h + '(' + BRANCHES[b].k + ')</b>'; }
+function brJosa(b, withB, withoutB){ return josa(BRANCHES[b].k, withB, withoutB); }
+
+var MI_DAY_LEAD = {
+  hap: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지 ' + brTag(d) + brJosa(d, '과', '와') + ' <b>육합(六合)</b>으로 딱 붙는 해야. ' +
+           '사람과 자리가 좋은 쪽으로 묶여 들어오지만 한 번 묶이면 풀기 어려우니, 새 인연도 새 계약도 첫 단추를 천천히 채우렴.';
+  },
+  chung: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지 ' + brTag(d) + brJosa(d, '을', '를') + ' 정면으로 들이받는 <b>충(沖)</b>이야. ' +
+           '살던 자리·하던 일·곁에 있던 사람 중 하나가 흔들리는 해라, 붙잡을 것과 놓을 것을 1월 안에 정해 두렴.';
+  },
+  samhap: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지 ' + brTag(d) + brJosa(d, '과', '와') + ' <b>삼합(三合)</b>을 이뤄 한판을 만드는 해야. ' +
+           '여럿이 힘을 모으면 크게 열리지만, 그 판에서 한 발 비키면 소외가 오래 남는 해란다.';
+  },
+  hyung: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지 ' + brTag(d) + brJosa(d, '과', '와') + ' <b>형(刑)</b>이 걸린 해야. ' +
+           '겉은 조용한데 속에서 서운함과 자존심이 쌓여, 말 한마디가 오래된 사이를 상하게 하기 쉬워.';
+  },
+  same: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지와 <b>같은 글자</b>로 겹치는 해야. ' +
+           '내 자리에 내 기운이 하나 더 얹히니 고집과 피로가 같이 늘어 — 일이 막히면 내 방식부터 한 번 의심해 보렴.';
+  },
+  none: function(d){
+    return '2027년의 <b>미(未)</b>는 당신 일지 ' + brTag(d) + brJosa(d, '과', '와') + ' 직접 얽히지 않는 해야. ' +
+           '크게 부딪히지도, 등을 밀어 주지도 않으니 스스로 걸은 만큼만 나가는 해란다.';
+  }
+};
+
+var MI_MONTH_POS = {
+  hap: function(m){
+    return '월지 ' + brTag(m) + '도 미와 육합이라, 일에서 맺은 인연이 생활까지 따라 들어오니 일과 사람을 한꺼번에 묶지는 말렴.';
+  },
+  chung: function(m){
+    return '월지 ' + brTag(m) + '까지 미와 부딪히니 흔들림이 직장 쪽에서 먼저 오는데, 상사·거래처와의 약속은 꼭 한 줄 남겨 두렴.';
+  },
+  samhap: function(m){
+    return '월지 ' + brTag(m) + '도 미와 삼합이라 사회에서 사람이 모이는 판이 열리니, 이름을 올릴 때 몫부터 세어 두렴.';
+  },
+  hyung: function(m){
+    return '월지 ' + brTag(m) + '도 미와 형이라 직장 안의 서운함이 말로 새어 나가기 쉬우니, 할 말은 하루 묵혔다가 골라서 하렴.';
+  },
+  same: function(m){
+    return '월지도 미와 같은 글자라 내 방식이 사회에서 그대로 드러나니, 잘 풀릴 때일수록 말끝을 한 번만 부드럽게.';
+  },
+  none: function(m){
+    return '월지 ' + brTag(m) + brJosa(m, '은', '는') + ' 미와 얽히지 않아 직장 쪽은 오히려 잔잔하니, 큰 변화를 기대하기보다 하던 일을 단단히 하는 쪽이 이로워.';
+  }
+};
+
+var MI_STEM_NOTE = {
+  목:'은 미토를 내가 다스리는 땅으로 쓰니, 쥔 일이 많을수록 몸이 먼저 지친단다.',
+  화:'은 미토로 기운이 새어 나가니, 애써 채운 기운이 일로 흘러나가는 걸 알아 두렴.',
+  토:'은 미토에서 땅이 넓어지니, 자리가 넓어진 만큼 맡을 것은 골라서 맡으렴.',
+  금:'은 미토가 나를 눌러 다져 주니, 버틴 일이 끝에 값이 된단다.',
+  수:'은 미토가 나를 조이니, 남이 정한 규칙보다 내가 정한 규칙 하나를 지키렴.'
+};
+
 /* ---------- 재물운 ---------- */
 var MONEY_YEAR = {
   편재:'2027년은 돈이 바깥에서 들고 나는 해야. 여러 곳에 기회가 흩어져 있어서 한 곳만 보면 놓치고, 다 벌이면 다 놓친단다. 큰돈일수록 세 번에 나눠 움직이렴.',
@@ -1164,9 +1226,15 @@ function c2Year(C){
          SEASON_SIP[sip] + '</b><p>' + SEASON_ACT[sip] + extra + '</p></div></div>';
   });
   h += '</div>';
+  var mrel = miRel(C.sj.month.branch);
+  var joo = STEMS[C.sj.day.stem].k + BRANCHES[C.sj.day.branch].k +
+            '(' + STEMS[C.sj.day.stem].h + BRANCHES[C.sj.day.branch].h + ')';
   h += '<div class="mini-h">이 해에 조심할 것</div><ul class="blist">';
   h += '<li>' + esc(Y.caution) + '</li>';
-  h += '<li>2027년의 <b>미(未)</b>는 여름 끝의 축축한 땅이라, 벌여 놓은 일이 <b>7~8월에 한꺼번에 몰린다</b>. ' + MI_MONTH_NOTE[rel] + '</li>';
+  h += '<li>당신은 <b>' + joo + '</b>일주 — ' + (MI_DAY_LEAD[rel] || MI_DAY_LEAD.none)(C.dayIdx) + ' ' +
+       (MI_MONTH_POS[mrel] || MI_MONTH_POS.none)(C.sj.month.branch) + ' ' +
+       '당신 ' + STEMS[C.sj.day.stem].k + '일간' + (MI_STEM_NOTE[dayS.el] || MI_STEM_NOTE['토']) + ' ' +
+       MI_MONTH_NOTE[rel] + '</li>';
   if (C.counts[C.minEl] === 0){
     h += '<li>사주에 <b>' + C.minEl + '</b> 기운이 아예 없어. 이 해엔 그 기운이 없어서 생기는 빈자리가 유난히 크게 느껴질 수 있으니, ' + DIR_TXT[C.minEl] + '과 ' + EL_COLORNAME[C.minEl] + '을 생활에 하나씩 들이렴.</li>';
   } else {
