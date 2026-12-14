@@ -1224,8 +1224,7 @@ function c2Money(C){
         ? '보증·동업·지인 대출은 <b>문서 없이는</b> 안 하는 걸로 정해 두렴.'
         : '세금·보험·구독처럼 <b>자동으로 빠지는 돈</b>을 한 장에 적어 두렴. 그것만 세어도 새는 돈이 보인다.') + '</li>';
   h += '</ul>';
-  h += '<p class="quote">' + esc(YEAR2027[ss].topic['재물운']) + '</p>';
-  h += '<p class="body-txt" style="margin-top:11px">돈은 버는 재주보다 <b>새지 않게 하는 습관</b>에서 남는단다. 이 해에 통장 하나만 달라져도, 그 습관이 평생을 따라가.</p>';
+  h += '<p class="quote">돈은 버는 재주보다 <b>새지 않게 하는 습관</b>에서 남는단다. 이 해에 통장 하나만 달라져도, 그 습관이 평생을 따라가.</p>';
   return h;
 }
 
@@ -1267,13 +1266,12 @@ function c2Love(C){
   };
   h += '<p class="body-txt">' + miTxt[rel] + '</p>';
   h += '<p class="body-txt">' + esc(LOVE_YEAR[ss]) + '</p>';
-  h += '<p class="quote">' + esc(YEAR2027[ss].topic['연애운']) + '</p>';
+  h += '<p class="quote">사랑은 잘 맞는 사람을 찾는 일보다, <b>안 맞는 부분을 어떻게 안고 갈지</b> 정하는 일이란다. 이 해엔 그 한 가지를 배우는 게 인연 복이야.</p>';
 
   h += '<div class="mini-h">피해야 할 연애 패턴</div><ul class="blist">';
   h += '<li>' + esc(LOVE_PATTERN[dayS.h]) + '</li>';
   h += '<li>' + esc(LOVE_AVOID[rel]) + '</li>';
   h += '</ul>';
-  h += '<p class="body-txt" style="margin-top:11px">사랑은 잘 맞는 사람을 찾는 일보다, <b>안 맞는 부분을 어떻게 안고 갈지</b> 정하는 일이란다. 이 해엔 그 한 가지를 배우는 게 인연 복이야.</p>';
   return h;
 }
 
@@ -1312,7 +1310,7 @@ function c2Job(C){
   h += '</p>';
   h += '<p class="body-txt">시기는 <b>미월(양력 7~8월)</b>이야. ' + MI_MONTH_NOTE[rel] +
        ' 그전에 조건표와 포트폴리오를 만들어 두면, 문이 열릴 때 바로 들어갈 수 있단다.</p>';
-  h += '<p class="quote">' + esc(YEAR2027[ss].topic['직업운']) + '</p>';
+  h += '<p class="quote">일 복은 재주보다 <b>자리를 고르는 눈</b>에서 온단다. 이 해엔 무엇을 할지보다 어디에 설지를 먼저 정해 보렴.</p>';
 
   h += '<div class="mini-h">일에서 조심할 것</div><ul class="blist">';
   h += '<li>' + esc(JOB_PATTERN[dayS.h]) + '</li>';
